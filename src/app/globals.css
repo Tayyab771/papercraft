@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --studio-bg: #f6f8f7;
+  --studio-surface: #ffffff;
+  --studio-border: #dfe7e2;
+  --studio-mint: #10b981;
+  --studio-mint-deep: #059669;
+  --studio-ink: #111c18;
+}
+
+/* Subtle architectural blueprint grid in soft sage-offwhite */
+.bg-studio-grid {
+  background-color: #f6f8f7;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-cutting-mat {
+  background-color: #eef3f0;
+  background-image:
+    radial-gradient(rgba(17, 28, 24, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle checkerboard for transparent / bright image uploads */
+.bg-alpha-checker {
+  background-color: #f8faf9;
+  background-image:
+    linear-gradient(45deg, #e7ede9 25%, transparent 25%),
+    linear-gradient(-45deg, #e7ede9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7ede9 75%),
+    linear-gradient(-45deg, transparent 75%, #e7ede9 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 110, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 28, 24, 0.55);
+}
+
+/* Smooth range input styling */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #dce5df;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #0f1a17;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 26, 23, 0.28);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #059669;
+}
+
+/* Dedicated print styles so printing outputs crisp template sheets only */
+@media print {
+  @page {
+    margin: 8mm;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-page-break:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
 }
